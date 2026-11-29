@@ -1,35 +1,35 @@
-# ApkStart
+# ArcForge
 
 **An Android app runner for Windows 10/11 (64-bit).** Install Android APKs and launch them as individual Windows-style app windows, with Desktop and Start Menu shortcuts.
 
 [Interface translations](docs/I18N.md) · English / 简体中文 / Português (Brasil) / Русский / Tiếng Việt / Español / 日本語 / 한국어
 
-<p align="center"><img src="docs/images/logo.png" alt="ApkStart logo" width="160" /></p>
+<p align="center"><img src="docs/images/logo.png" alt="ArcForge logo" width="160" /></p>
 
-[![CI](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RoutineMiku/apkstart?include_prereleases&sort=semver)](https://github.com/RoutineMiku/apkstart/releases)
+[![CI](https://github.com/lokilancer/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/lokilancer/apkstart/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lokilancer/apkstart?include_prereleases&sort=semver)](https://github.com/lokilancer/apkstart/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6.svg)](#)
 
 > **Set the interface to English:** Settings → Interface Language → English. The interface updates immediately. The built-in manual also has an English version.
 
-ApkStart is an early-stage, free and open-source project maintained in the developer's spare time. It has no advertisements; some features and app compatibility may still be imperfect.
+ArcForge is an unofficial, community-maintained fork of [ApkStart](https://github.com/RoutineMiku/apkstart), customized by @Loki_Lancer. It is an early-stage, free and open-source project maintained in the developer's spare time. It has no advertisements; some features and app compatibility may still be imperfect.
 
 ## What it does
 
-- **Install APKs by double-clicking:** Associate APK files with ApkStart, then double-click an APK in File Explorer to install it.
+- **Install APKs by double-clicking:** Associate APK files with ArcForge, then double-click an APK in File Explorer to install it.
 - **Create shortcuts for Android apps:** Extracts each app's icon and creates Windows shortcuts.
 - **Launch apps in separate windows:** App windows use the Android app's title and icon. Window mode supports resizing and remembers each app's size; fullscreen preserves the app's aspect ratio.
 - **Integrate with Windows search:** Creates Desktop and Start Menu shortcuts. Search for an app by name and launch it directly.
-- **Share files with Windows:** The Windows folder `%USERPROFILE%\ApkStartShared` synchronizes with `/sdcard/ApkStartShared` in Android.
+- **Share files with Windows:** The Windows folder `%USERPROFILE%\ArcForgeShared` synchronizes with `/sdcard/ArcForgeShared` in Android.
 - **Manage its own Android runtime:** Downloads and manages Android Emulator, adb and Android system images. It does not require or control MuMu, LDPlayer, BlueStacks or WSA.
 - **Keep the shell lightweight:** Android runtime components are deployed as needed and reused between launches.
 
-![ApkStart main window](docs/images/app.png)
+![ArcForge main window](docs/images/app.png)
 
 ## Download and install
 
-Download a release from [GitHub Releases](https://github.com/RoutineMiku/apkstart/releases) or [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases) (often faster in mainland China).
+Download a release from [GitHub Releases](https://github.com/lokilancer/apkstart/releases) or [Gitee Releases](https://gitee.com/daily-miku/apkstart/releases) (often faster in mainland China).
 
 | Package | Best for |
 |---|---|
@@ -42,23 +42,23 @@ Package names and sizes vary by release. See the release page for current files.
 
 ## How it works
 
-1. Open ApkStart or install an APK.
-2. ApkStart reads the APK's package name, icon, launcher activity, ABI and screen orientation.
-3. If needed, ApkStart starts its Android runtime.
+1. Open ArcForge or install an APK.
+2. ArcForge reads the APK's package name, icon, launcher activity, ABI and screen orientation.
+3. If needed, ArcForge starts its Android runtime.
 4. Android launches the app through its resolved launcher entry.
-5. ApkStart presents the emulator window as an app window, with its title, icon and orientation.
+5. ArcForge presents the emulator window as an app window, with its title, icon and orientation.
 
 The runtime uses Android Emulator and an Android 14 system image (API 34). Components are downloaded from their official sources when needed.
 
 ## Orientation and tablet layout
 
-During installation, ApkStart reads `AndroidManifest.xml` to estimate an app's orientation and stores it for later launches. It uses a portrait display of 720 × 1280 or a landscape display of 1280 × 720. Sensor-based apps may be checked again after their first launch.
+During installation, ArcForge reads `AndroidManifest.xml` to estimate an app's orientation and stores it for later launches. It uses a portrait display of 720 × 1280 or a landscape display of 1280 × 720. Sensor-based apps may be checked again after their first launch.
 
 The rotation button remembers orientation for each app. Settings also offer forced portrait and forced landscape. The optional **Tablet layout** setting uses a logical density of 190 dpi (about 606 dp at 720 pixels wide), allowing supported apps to use tablet layouts. Turn it off for phone-style layouts.
 
 ## Updates
 
-Choose Settings → Software Update → Check for Updates, or use the tray menu. ApkStart checks GitHub and Gitee, compares versions and tests download sources before selecting one. Downloads support parallel chunks and resume where available.
+Choose Settings → Software Update → Check for Updates, or use the tray menu. ArcForge checks GitHub and Gitee, compares versions and tests download sources before selecting one. Downloads support parallel chunks and resume where available.
 
 Installer builds download and run the setup package. Lightweight portable builds replace the program directory. Runtime data, installed apps and snapshots are stored separately and are preserved during updates.
 
@@ -68,13 +68,13 @@ Settings let you select a preferred source, disable public mirrors or configure 
 
 Settings are organized into: General & Installation; Display & Windows; Controls & Input; Performance & Resources; Network & Downloads; Diagnostics & Repair; Integration & Files; and Updates & About.
 
-Search works across all categories, and ApkStart remembers the last section you opened. Automatic diagnostics can check the runtime, adb connection, storage, settings, network and recent logs. Repair actions include restarting the runtime, removing stale lock files, cleaning orphaned emulator processes, invalidating broken snapshots and resetting Android networking.
+Search works across all categories, and ArcForge remembers the last section you opened. Automatic diagnostics can check the runtime, adb connection, storage, settings, network and recent logs. Repair actions include restarting the runtime, removing stale lock files, cleaning orphaned emulator processes, invalidating broken snapshots and resetting Android networking.
 
 Diagnostics treat failed probes as unknown rather than definite problems and avoid repeatedly reporting an unchanged issue.
 
 ## Runtime and compatibility
 
-ApkStart manages its runtime under `%APPDATA%\apkstart\runtime`. Components include:
+ArcForge manages its runtime under `%APPDATA%\apkstart\runtime`. Components include:
 
 | Component | Purpose |
 |---|---|
@@ -89,7 +89,7 @@ The Runtime page guides first-time setup and starts Android after deployment. So
 
 **Split APKs:** `.apks` and `.xapk` packages are unpacked and installed with `install-multiple`.
 
-**Networking:** Android uses QEMU user-mode NAT and the host's network connection. ApkStart does not create a Windows virtual network adapter.
+**Networking:** Android uses QEMU user-mode NAT and the host's network connection. ArcForge does not create a Windows virtual network adapter.
 
 **Hardware acceleration:** Use Windows Hypervisor Platform (WHPX) or Google's Android Emulator Hypervisor Driver (AEHD). Software emulation can run without acceleration, but performance may be poor.
 
@@ -102,7 +102,7 @@ npm install
 npm start
 npm run assoc:on       # Optional: register APK double-click installation
 npm run pack           # Build lightweight portable package
-node build/zip.js dist/ApkStart-win64-portable ApkStart-win64-portable.zip
+node build/zip.js dist/ArcForge-win64-portable ArcForge-win64-portable.zip
 ```
 
 To build a package with the full runtime:
@@ -132,9 +132,9 @@ scripts/               Command-line helpers
 ## Command line
 
 ```text
-ApkStart.exe                         Open the main window
-ApkStart.exe <path-to.apk>           Install an APK
-ApkStart.exe --launch <package-name> Launch an installed app
+ArcForge.exe                         Open the main window
+ArcForge.exe <path-to.apk>           Install an APK
+ArcForge.exe --launch <package-name> Launch an installed app
 ```
 
 ## Tests
@@ -154,16 +154,16 @@ npm run test:i18n:ui
 
 ## Project notes
 
-- ApkStart is not a hypervisor built from scratch. It uses Android Emulator, QEMU, AOSP and adb, focusing on a Windows-style app-launching experience.
+- ArcForge is not a hypervisor built from scratch. It uses Android Emulator, QEMU, AOSP and adb, focusing on a Windows-style app-launching experience.
 - The shared folder uses bidirectional synchronization rather than a direct NTFS mount.
 - Some underlying runtime diagnostics and raw logs may still appear in Chinese.
 - Android system images, QEMU binaries and Google components are downloaded separately from their official sources and remain subject to their own licenses.
 
 ## Author
 
-ApkStart is developed and maintained by **RoutineMiku**.
+ArcForge is developed and maintained by **RoutineMiku**.
 
-- [Original project](https://github.com/RoutineMiku/apkstart)
+- [Original project](https://github.com/lokilancer/apkstart)
 - [Gitee mirror](https://gitee.com/daily-miku/apkstart)
 
 ## Contributing
@@ -172,4 +172,4 @@ Issues and pull requests are welcome. Please run `npm test` before submitting ch
 
 ## License
 
-[MIT](LICENSE). The source package contains ApkStart's code and the Electron runtime. Android system images, QEMU binaries and Google components are downloaded on demand and follow their respective licenses.
+[MIT](LICENSE). The source package contains ArcForge's code and the Electron runtime. Android system images, QEMU binaries and Google components are downloaded on demand and follow their respective licenses.
