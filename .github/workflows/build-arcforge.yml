@@ -1,0 +1,73 @@
+name: Build ArcForge installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "electron-builder.yml"
+      - "src/**"
+      - "build/**"
+      - ".github/workflows/build-arcforge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    name: Build Windows x64 installer
+    runs-on: windows-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          ELECTRON_MIRROR: https://npmmirror.com/mirrors/electron/
+
+      - name: Run project tests
+        run: npm test
+
+      - name: Download and assemble Android runtime
+        run: node build/fetch-runtime.js engine
+
+      - name: Prepare bundled runtime
+        run: node build/prepare-runtime.js --force
+        env:
+          XZ_PRESET: '6'
+          XZ_TIMEOUT_MS: '3600000'
+
+      - name: Include Microsoft VC++ runtime
+        shell: pwsh
+        run: |
+          $dir = "build\runtime"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $out = "$dir\vc_redist.x64.exe"
+          curl.exe -L --fail --retry 3 -o $out "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+          if (-not (Test-Path $out) -or (Get-Item $out).Length -lt 1MB) {
+            Write-Error "VC++ runtime download failed"
+            exit 1
+          }
+
+      - name: Build ArcForge Setup.exe
+        run: npx electron-builder --win nsis --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArcForge-Windows-x64-Setup
+          path: dist/release/*Setup.exe
+          if-no-files-found: error
+          retention-days: 30
